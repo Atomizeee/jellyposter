@@ -10,15 +10,19 @@
 </head>
 <body>
   <div id="bg"></div>
+  <div id="backdrop"></div>
   <div id="shade"></div>
   <header id="top"><span id="label"></span><span id="screen-title"></span></header>
-  <main id="stage"><div id="poster"></div></main>
-  <footer id="info">
-    <h1 id="title"></h1>
-    <p id="subtitle"></p>
-    <p id="meta"></p>
-    <div id="progress" hidden><div id="bar"></div></div>
-  </footer>
+  <main id="stage">
+    <div id="poster"></div>
+    <section id="info">
+      <h1 id="title"></h1>
+      <p id="subtitle"></p>
+      <p id="meta"></p>
+      <p id="overview"></p>
+      <div id="progress" hidden><div id="bar"></div></div>
+    </section>
+  </main>
   <div id="empty" hidden>Nothing to show yet.</div>
   <div id="err" hidden>Can't reach Jellyfin, retrying…</div>
   <script src="/app.js"></script>
