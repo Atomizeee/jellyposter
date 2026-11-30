@@ -2,9 +2,6 @@
   <img src="docs/banner.svg" alt="Jellyposter" width="100%">
 </p>
 <p align="center">
-  <img src="docs/screenshot.png" alt="Jellyposter screenshot" width="420">
-</p>
-<p align="center">
   <a href="https://github.com/atomizeee/jellyposter/actions/workflows/docker.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/atomizeee/jellyposter/docker.yml?branch=main&style=flat-square"></a>
   <a href="https://github.com/atomizeee/jellyposter/pkgs/container/jellyposter"><img alt="Docker image" src="https://img.shields.io/badge/ghcr.io-atomizeee%2Fjellyposter-8b7bff?style=flat-square&logo=docker&logoColor=white"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/atomizeee/jellyposter?style=flat-square"></a>
