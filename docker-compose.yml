@@ -1,0 +1,23 @@
+services:
+  jellyposter:
+    # Pulls the published image. If it isn't available yet, or you want to
+    # build it yourself, run: docker compose up -d --build
+    image: ghcr.io/atomizeee/jellyposter:latest
+    build: .
+    container_name: jellyposter
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      PORT: 3000
+      JELLYFIN_URL: ${JELLYFIN_URL:?Set JELLYFIN_URL in .env}
+      JELLYFIN_API_KEY: ${JELLYFIN_API_KEY:?Set JELLYFIN_API_KEY in .env}
+      DISPLAY_TITLE: ${DISPLAY_TITLE:-}
+      SLIDE_SECONDS: ${SLIDE_SECONDS:-12}
+      POLL_SECONDS: ${POLL_SECONDS:-5}
+      RECENT_COUNT: ${RECENT_COUNT:-20}
+      RECENT_TYPES: ${RECENT_TYPES:-Movie,Series}
+      CACHE_SECONDS: ${CACHE_SECONDS:-60}
+      SHOW_NOW_PLAYING: ${SHOW_NOW_PLAYING:-true}
+      SHOW_RECENTLY_ADDED: ${SHOW_RECENTLY_ADDED:-true}
+      HIDE_USERNAMES: ${HIDE_USERNAMES:-false}
