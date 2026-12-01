@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+### Fixed
+- **Music artwork is no longer cropped.** Square (1:1) album covers now get a square frame in both the landscape and portrait layouts. Movie and show posters keep their 2:3 frame.
+
 ## 1.0.1
 
 ### Design

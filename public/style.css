@@ -56,6 +56,8 @@ html, body { height: 100%; background: #0b0b10; color: #f2f2f7; overflow: hidden
 #stage { position: absolute; inset: 64px 0 0; display: grid; grid-template-rows: minmax(0, 1fr) auto;
   justify-items: center; padding: 0 5vw 3.5vh; gap: 2.2vh; }
 #poster { height: 100%; max-width: 100%; }
+/* square album art: size by width so it isn't cropped */
+#poster.square { height: auto; width: min(100%, 62vh); width: min(100%, 62dvh); aspect-ratio: 1 / 1; align-self: center; }
 #info { text-align: center; width: 100%; max-width: 900px; }
 #title { font-size: clamp(24px, 5.6vw, 56px); }
 #subtitle { font-size: clamp(15px, 3.2vw, 28px); }
@@ -75,6 +77,8 @@ html, body { height: 100%; background: #0b0b10; color: #f2f2f7; overflow: hidden
   #stage { inset: 64px 0 0; grid-template-rows: none; grid-template-columns: auto minmax(0, 1fr);
     justify-items: stretch; align-items: center; column-gap: clamp(28px, 4.5vw, 90px); padding: 0 6vw 5vh; }
   #poster { height: calc(100vh - 64px - 10vh); height: calc(100dvh - 64px - 10vh); max-width: none; }
+  #poster.square { width: auto; aspect-ratio: 1 / 1;
+    height: min(calc(100vh - 64px - 10vh), 42vw); height: min(calc(100dvh - 64px - 10vh), 42vw); }
 
   #info { text-align: left; max-width: 52rem; }
   #title { font-size: clamp(30px, 4.4vw, 84px); }

@@ -14,7 +14,7 @@ const mode = () => (state.nowPlaying.length ? 'playing' : 'recent');
 const list = () => (mode() === 'playing' ? state.nowPlaying : state.recent);
 
 // Crossfade a new image into a container. kenburns adds a slow zoom.
-function crossfade(container, url, { kenburns = false } = {}) {
+function crossfade(container, url, { kenburns = false, detectShape = false } = {}) {
   if (!url) {
     const old = [...container.children];
     old.forEach((o) => o.classList.remove('in'));
@@ -26,6 +26,11 @@ function crossfade(container, url, { kenburns = false } = {}) {
   img.alt = '';
   img.onload = () => {
     const old = [...container.children];
+    if (detectShape) {
+      // Album art is ~1:1; movie and show posters stay 2:3.
+      const r = img.naturalWidth / (img.naturalHeight || 1);
+      container.classList.toggle('square', r > 0.85 && r < 1.18);
+    }
     if (kenburns) {
       kbFlip = !kbFlip;
       img.classList.add(kbFlip ? 'kb-a' : 'kb-b');
@@ -79,7 +84,7 @@ function show(item) {
   $('empty').hidden = true;
   renderInfo(item);
   replay($('info'));
-  crossfade($('poster'), item.poster);
+  crossfade($('poster'), item.poster, { detectShape: true });
   crossfade($('bg'), item.poster);
   paintBackdrop(item);
 }
